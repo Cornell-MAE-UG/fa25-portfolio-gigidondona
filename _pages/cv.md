@@ -5,7 +5,7 @@ permalink: /cv/
 ---
 ## Curriculum Vitae
 
-[Download my CV]({{ "/assets/CVGILDA.pdf" | relative_url }}) in PDF format.
+TBD
 
 
 **Email:** [gd386@cornell.edu](mailto:netID@cornell.edu) | | | **Phone:** +607 379 3247
@@ -19,12 +19,12 @@ Passionate about engineering and eager to apply my knowledge in real-world appli
 
 #### Education
 - **Cornell University**  
-  *Bachelor of Science in environmental engineering*  
-  GPA: 3.1/4.0 | Graduation: May, 2028
+  *Bachelor of Science in Environmental Engineering*  
+  Graduation: May, 2028
 
 - **Stanislas Nice**  
   *High School Diploma*  
-  Graduation: [May, 2024]
+  Graduation: May, 2024
 
 ---
 
