@@ -1,8 +1,8 @@
 
 ---
 layout: project
-title: Torque Wrench Design and Optimization
-description: Material selection, mechanical analysis, numerical optimization and finite element validation of a torque wrench.
+title: Material Selection and Wrench Optimization
+description: Mechanical design optimization using MATLAB, Granta EduPack, and finite element analysis.
 image: /assets/images/material18.png
 ---
 
