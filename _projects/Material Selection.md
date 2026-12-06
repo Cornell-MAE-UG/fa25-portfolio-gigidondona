@@ -9,51 +9,34 @@ image: /assets/images/material18.png
 
 **MAE 3270 – Mechanics of Materials | Cornell University | Fall 2026**
 
-**Tools:** MATLAB, Ansys Granta EduPack, ANSYS, Finite Element Analysis
+**Tools:** MATLAB, Ansys Granta EduPack, ANSYS
 
----
+## Project Overview
 
-## I – Project Overview
+The objective of this project was to improve the design of a beam-type torque wrench by considering both its geometry and material selection. Since the deformation of the beam indicates the applied torque, the objective was to increase its sensitivity while preventing static, fracture and fatigue failure.
 
-The objective of this project was to improve the design of a beam-type torque wrench by considering both its geometry and material selection. Unlike a conventional wrench, the deformation of the beam is used to indicate the applied torque. Therefore, the objective is not simply to maximize stiffness, but to obtain sufficient elastic deformation while preventing mechanical failure.
-
-The original design was made of M42 steel. Although this material has a high yield strength, its relatively low fracture toughness and high stiffness make it less suitable for this application.
-
-The project was divided into four main steps:
-
-- Analytical evaluation of the original design.
-- Material selection using Ansys Granta EduPack.
-- Numerical optimization of the material and geometry using MATLAB.
-- Validation of the proposed design using finite element analysis.
-
-<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:20px; margin:25px 0; text-align:center;">
-  <div style="flex:1; min-width:140px; padding:15px; border:1px solid #cccccc; border-radius:8px;">
+<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:15px; margin:25px 0; text-align:center;">
+  <div style="flex:1; min-width:120px; padding:15px; border:1px solid #cccccc; border-radius:8px;">
     <h2>+183%</h2>
     <p>Torque sensitivity</p>
   </div>
-  <div style="flex:1; min-width:140px; padding:15px; border:1px solid #cccccc; border-radius:8px;">
+  <div style="flex:1; min-width:120px; padding:15px; border:1px solid #cccccc; border-radius:8px;">
     <h2>-64%</h2>
     <p>Material cost</p>
   </div>
-  <div style="flex:1; min-width:140px; padding:15px; border:1px solid #cccccc; border-radius:8px;">
+  <div style="flex:1; min-width:120px; padding:15px; border:1px solid #cccccc; border-radius:8px;">
     <h2>4.19</h2>
     <p>Fracture safety factor</p>
   </div>
 </div>
 
 <p align="center">
-  <img src="{{ '/assets/images/material18.png' | relative_url }}" alt="Finite element simulation of the final torque wrench" style="width:100%;">
+  <img src="{{ '/assets/images/material18.png' | relative_url }}" alt="Final wrench design" style="width:100%;">
   <br>
-  <em>Finite element simulation of the proposed torque wrench design.</em>
+  <em>Finite element simulation of the improved wrench design.</em>
 </p>
 
----
-
-## II – Design Requirements
-
-The wrench must withstand a maximum applied torque of 600 in-lbf while providing sufficient elastic deformation to allow the user to measure the applied torque.
-
-The design must satisfy the following requirements:
+### Design Requirements
 
 | Parameter | Requirement |
 |---|---:|
@@ -66,337 +49,269 @@ The design must satisfy the following requirements:
 | Assumed crack depth | 0.04 in |
 | Recyclability | Required |
 
-The material must also provide acceptable corrosion resistance and machinability. Weight and material cost were considered when comparing the different feasible designs.
-
-The fatigue analysis considers fully reversed loading between -600 and +600 in-lbf.
+Cost, weight, machinability and corrosion resistance were also considered. The fatigue analysis assumes fully reversed loading.
 
 ---
 
-## III – Analytical Model
+## I – Baseline Design
 
-### 3.1 – Mechanical idealization
+### 1.1 – Analytical Model
 
-The torque wrench was modeled as a cantilever beam with a rectangular cross-section. One end is fixed, while a transverse force is applied at the opposite end.
+The torque wrench was modeled as a cantilever beam with a rectangular cross-section. One end is fixed while a transverse force is applied at the opposite end.
 
-The main geometrical parameters are:
+The main geometrical parameters are the length L, the bending height h and the cross-sectional width b.
 
-- L: length of the wrench.
-- h: cross-sectional dimension in the bending direction.
-- b: cross-sectional width.
-- E: Young's modulus of the material.
+The following equations were implemented in MATLAB:
 
-The applied force depends on the length of the wrench:
+| Parameter | Governing equation |
+|---|---|
+| Applied force | P = T/L |
+| Second moment of area | I = bh³/12 |
+| Maximum normal stress | σ = 6T/(bh²) |
+| Load-point deflection | δ = 4TL²/(Ebh³) |
+| Torque sensitivity | S = δ/T |
+| Static safety factor | X₀ = σᵧ/σ |
+| Fracture safety factor | Xₖ = Kᵢ꜀/(Fσ√(πa)) |
+| Fatigue safety factor | Xₛ = σբ/σₐ |
+| Weight | W = ρLbh |
+| Material cost | C = W × material price |
 
-<p align="center">
-  <strong>P = T / L</strong>
-</p>
+Here, F represents the crack geometry correction factor, a is the crack depth, and the fatigue safety factor compares the fatigue strength to the alternating stress amplitude.
 
-where T is the applied torque.
+These equations show that increasing the length or decreasing the bending height increases the sensitivity of the wrench. However, reducing the cross-section also increases the bending stress.
 
-### 3.2 – Bending stress
+### 1.2 – Original Design Results
 
-The second moment of area of the rectangular cross-section is:
-
-<p align="center">
-  <strong>I = bh<sup>3</sup> / 12</strong>
-</p>
-
-The maximum bending stress occurs at the fixed end of the beam:
-
-<p align="center">
-  <strong>σ<sub>max</sub> = Mc / I</strong>
-</p>
-
-Since the maximum bending moment is equal to the applied torque:
-
-<p align="center">
-  <strong>σ<sub>max</sub> = 6T / (bh<sup>2</sup>)</strong>
-</p>
-
-For a constant applied torque, increasing the length of the wrench does not directly change the maximum bending stress. However, increasing either cross-sectional dimension reduces the stress.
-
-### 3.3 – Deflection and sensitivity
-
-Using Euler-Bernoulli beam theory, the maximum deflection at the free end is:
-
-<p align="center">
-  <strong>δ = PL<sup>3</sup> / (3EI)</strong>
-</p>
-
-Substituting the applied force and the second moment of area gives:
-
-<p align="center">
-  <strong>δ = 4TL<sup>2</sup> / (Ebh<sup>3</sup>)</strong>
-</p>
-
-The sensitivity of the wrench is defined as the displacement produced per unit of applied torque:
-
-<p align="center">
-  <strong>S = δ / T = 4L<sup>2</sup> / (Ebh<sup>3</sup>)</strong>
-</p>
-
-This equation shows that increasing the length or decreasing the bending height significantly increases the sensitivity of the wrench.
-
-However, decreasing the cross-section also increases the bending stress. The main challenge is therefore to obtain sufficient deformation without compromising the mechanical safety of the design.
-
-### 3.4 – Static failure
-
-The static safety factor is calculated by comparing the yield strength of the material to the maximum bending stress:
-
-<p align="center">
-  <strong>X<sub>0</sub> = σ<sub>y</sub> / σ<sub>max</sub></strong>
-</p>
-
-A minimum static safety factor of 2 is required to prevent permanent deformation during normal operation.
-
-### 3.5 – Fracture mechanics
-
-The presence of a crack can significantly reduce the maximum load that a material can withstand.
-
-The stress intensity factor is calculated using:
-
-<p align="center">
-  <strong>K<sub>I</sub> = Fσ<sub>max</sub>√(πa)</strong>
-</p>
-
-where:
-
-- F is the crack geometry correction factor.
-- a is the assumed crack depth.
-- K<sub>I</sub> is the applied stress intensity factor.
-
-The fracture safety factor is then:
-
-<p align="center">
-  <strong>X<sub>K</sub> = K<sub>IC</sub> / K<sub>I</sub></strong>
-</p>
-
-A material with a higher fracture toughness is therefore preferable when considering the possible presence of defects or cracks.
-
-### 3.6 – Fatigue failure
-
-Since the wrench is subjected to repeated loading, fatigue failure must also be considered.
-
-For fully reversed loading, the fatigue safety factor is calculated using the fatigue strength at the specified number of cycles:
-
-<p align="center">
-  <strong>X<sub>S</sub> = σ<sub>f</sub> / σ<sub>a</sub></strong>
-</p>
-
-where σ<sub>a</sub> is the alternating stress amplitude and σ<sub>f</sub> is the fatigue strength used for the analysis.
-
-### 3.7 – Weight and material cost
-
-The weight of the beam is estimated using its volume and material density:
-
-<p align="center">
-  <strong>W = ρLbh</strong>
-</p>
-
-The material cost is calculated by multiplying the weight by the material price per unit weight:
-
-<p align="center">
-  <strong>C = W × C<sub>material</sub></strong>
-</p>
-
-These equations were implemented in MATLAB to evaluate the mechanical, economic and material performance of each design.
-
----
-
-## IV – Evaluation of the Original Design
-
-The original wrench was made of M42 steel with the following dimensions:
+The original wrench was made of M42 steel.
 
 | Parameter | Original design |
 |---|---:|
 | Length | 16 in |
 | Bending height | 0.45 in |
 | Cross-sectional width | 0.50 in |
-| Applied torque | 600 in-lbf |
-
-Using the analytical equations previously developed, the mechanical performance of the original design was evaluated in MATLAB.
+| Applied force | 37.5 lbf |
 
 <p align="center">
-  <img src="{{ '/assets/images/material1.png' | relative_url }}" alt="MATLAB baseline design results" style="width:95%;">
+  <img src="{{ '/assets/images/material1.png' | relative_url }}" alt="Baseline MATLAB results" style="width:85%;">
   <br>
-  <em>Figure 1 – Analytical evaluation of the original M42 steel wrench.</em>
+  <em>Analytical evaluation of the original M42 steel wrench.</em>
 </p>
 
-| Parameter | Result | Requirement | Status |
-|---|---:|---:|---|
-| Deflection | 0.4214 in | 1 in | FAIL |
-| Static safety factor | 10.41 | 2 | PASS |
-| Fracture safety factor | 1.14 | 2 | FAIL |
-| Fatigue safety factor | 4.22 | 1.5 | PASS |
+| Parameter | Analytical result | Status |
+|---|---:|---|
+| Maximum normal stress | 35.56 ksi | — |
+| Deflection | 0.4214 in | FAIL |
+| Static safety factor | 10.41 | PASS |
+| Fracture safety factor | 1.14 | FAIL |
+| Fatigue safety factor | 4.22 | PASS |
+| Weight | 1.044 lb | — |
+| Material cost | $6.26 | — |
 
-Although the original design has a very high static safety factor, it does not satisfy the minimum deflection or fracture safety requirements.
+Although the original design has a high static safety factor, it does not satisfy the minimum deflection or fracture safety requirements. This suggests that a different material and geometry could provide a better balance between flexibility and mechanical resistance.
 
-The high static safety factor also suggests that the yield strength of the material is not being fully utilized. A different material and geometry could therefore provide a better balance between flexibility, fracture resistance and mechanical strength.
+### 1.3 – Baseline FEM Analysis
 
-The original material cost was estimated to be $6.26, with a weight of 1.044 lb.
+| Parameter | Analytical | FEM |
+|---|---:|---:|
+| Maximum normal stress (ksi) | 35.56 | TO COMPLETE |
+| Load-point deflection (in) | 0.4214 | TO COMPLETE |
+
+**Comparison of maximum normal stress:** TO COMPLETE after obtaining the baseline FEM stress results.
+
+**Comparison of load-point deflection:** TO COMPLETE after obtaining the baseline FEM displacement results.
 
 ---
 
-## V – Material Selection
+## II – Improved Design
 
-### 5.1 – Material selection using Ansys Granta EduPack
+### 2.1 – Material Selection
 
-Ansys Granta EduPack was used to identify alternative materials that could improve the performance of the wrench.
+Ansys Granta EduPack was used to identify materials that could improve the performance of the wrench.
 
-The main material properties considered were:
+Three material screening indices were considered:
 
-- Young's modulus.
-- Yield strength.
-- Fracture toughness.
-- Fatigue strength.
-- Density.
-- Material price.
-- Corrosion resistance.
-- Machinability.
-- Recyclability.
+- Yield strength / density.
+- Fracture toughness / Young's modulus.
+- Yield strength / Young's modulus.
 
-A relatively low Young's modulus is desirable to increase the deformation of the wrench, while high fracture toughness is necessary to reduce the risk of crack propagation.
-
-The ratio of fracture toughness to Young's modulus was considered as a material screening index:
+These indices allow materials to be compared based on their specific strength, fracture resistance relative to stiffness, and elastic strain capacity.
 
 <p align="center">
-  <strong>M = K<sub>IC</sub> / E</strong>
+  <img src="{{ '/assets/images/granta-density.png' | relative_url }}" alt="Yield strength versus density" style="width:90%;">
+  <br>
+  <em>Granta material selection: yield strength versus density.</em>
 </p>
 
-Materials with a high value of this index provide a favorable combination of flexibility and fracture resistance.
+<p align="center">
+  <img src="{{ '/assets/images/granta-fracture.png' | relative_url }}" alt="Fracture toughness versus Young's modulus" style="width:90%;">
+  <br>
+  <em>Granta material selection: fracture toughness versus Young's modulus.</em>
+</p>
 
-Additional property limits were introduced in Granta to eliminate materials with insufficient yield strength, fracture toughness or fatigue strength.
+<p align="center">
+  <img src="{{ '/assets/images/granta-yield.png' | relative_url }}" alt="Yield strength versus Young's modulus" style="width:90%;">
+  <br>
+  <em>Granta material selection: yield strength versus Young's modulus.</em>
+</p>
 
-The screening process allowed the number of candidate materials to be reduced before performing a more detailed numerical analysis.
+Additional property limits were introduced to eliminate materials with insufficient mechanical properties.
 
-### 5.2 – Comparison of candidate materials
-
-Four alternative materials were selected for comparison with the original M42 steel:
+Four alternative materials were selected:
 
 - 24CrMo13-6 steel.
 - AISI 301 stainless steel, 3/4 hard.
 - 15-5PH H1025 stainless steel.
 - 15-5PH H1075 stainless steel.
 
-The material properties were introduced into a MATLAB database. Each material was first evaluated using the original geometry to isolate the influence of material selection.
+Each material was first evaluated using the original geometry to isolate the influence of material selection.
 
 <p align="center">
-  <img src="{{ '/assets/images/material2.png' | relative_url }}" alt="Safety factors for candidate materials" style="width:100%;">
+  <img src="{{ '/assets/images/material2.png' | relative_url }}" alt="Candidate material safety factors" style="width:95%;">
   <br>
-  <em>Figure 2 – Comparison of static, fracture and fatigue safety factors for the candidate materials.</em>
+  <em>Comparison of the safety factors for the candidate materials.</em>
 </p>
-
-The results show that the stainless steel alternatives provide significantly higher fracture safety factors than the original M42 steel.
-
-However, their static and fatigue safety factors are lower. This illustrates the importance of considering multiple failure mechanisms rather than selecting a material based only on its yield strength.
 
 <p align="center">
-  <img src="{{ '/assets/images/material3.png' | relative_url }}" alt="Deflection comparison for candidate materials" style="width:80%;">
+  <img src="{{ '/assets/images/material3.png' | relative_url }}" alt="Candidate material deflection" style="width:75%;">
   <br>
-  <em>Figure 3 – Deflection of each candidate material using the original geometry.</em>
+  <em>Deflection of the candidate materials using the original geometry.</em>
 </p>
 
-None of the candidate materials satisfies the minimum deflection requirement when using the original geometry. Therefore, changing the material alone is not sufficient, and the geometry must also be modified.
+The stainless steel alternatives provide significantly higher fracture safety factors than M42 steel. However, none of the materials satisfies the minimum deflection requirement with the original geometry. Therefore, both the material and geometry must be modified.
 
-<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:15px; margin:20px 0;">
-  <div style="flex:1; min-width:250px; text-align:center;">
-    <img src="{{ '/assets/images/material4.png' | relative_url }}" alt="Weight comparison" style="width:100%;">
-    <em>Figure 4 – Weight comparison.</em>
-  </div>
-  <div style="flex:1; min-width:250px; text-align:center;">
-    <img src="{{ '/assets/images/material5.png' | relative_url }}" alt="Material cost comparison" style="width:100%;">
-    <em>Figure 5 – Material cost comparison.</em>
-  </div>
-</div>
-
-While the weight remains relatively similar for all materials, the material cost varies significantly.
-
-AISI 301 stainless steel provides an interesting compromise between fracture resistance, flexibility and material cost. The precipitation-hardened stainless steels provide higher fracture safety factors but are more expensive.
-
----
-
-## VI – Geometry and Material Optimization
-
-### 6.1 – Development of the MATLAB model
+### 2.2 – MATLAB Optimization
 
 A numerical model was developed in MATLAB to evaluate different combinations of materials and geometrical dimensions.
 
-The model was organized into separate files to make it easier to modify the material properties, design requirements and geometrical parameters.
-
-The optimization process consisted of:
+The optimization consisted of:
 
 1. Defining a range of possible geometrical dimensions.
-2. Evaluating the mechanical performance of each combination.
-3. Eliminating designs that did not satisfy the minimum requirements.
-4. Comparing the remaining designs based on deflection, safety factors, weight and material cost.
-5. Selecting a design that provides a sufficient margin above the minimum requirements.
+2. Calculating the mechanical performance of each configuration.
+3. Eliminating designs that did not satisfy the requirements.
+4. Comparing the remaining designs based on sensitivity, safety factors, weight and cost.
 
-This approach allows a large number of possible designs to be evaluated without manually repeating the analytical calculations.
-
-### 6.2 – Feasible designs
-
-A total of 1,882 feasible designs were identified during the numerical optimization.
-
-Only three of the five materials produced feasible designs within the investigated geometrical ranges.
+A total of 1,882 feasible designs were identified.
 
 <p align="center">
-  <img src="{{ '/assets/images/material6.png' | relative_url }}" alt="MATLAB optimization results" style="width:100%;">
+  <img src="{{ '/assets/images/material7.png' | relative_url }}" alt="Cost versus deflection" style="width:90%;">
   <br>
-  <em>Figure 6 – Feasible designs and proposed optimized configuration.</em>
+  <em>Material cost versus deflection for the feasible designs.</em>
 </p>
 
-The results show that AISI 301 stainless steel can provide greater deflection at a lower material cost than the two precipitation-hardened stainless steels.
+AISI 301 stainless steel provides a favorable combination of deflection, fracture resistance and material cost. The final design was selected to maintain a sufficient margin above the minimum deflection and safety requirements rather than simply maximizing sensitivity.
 
-<p align="center">
-  <img src="{{ '/assets/images/material7.png' | relative_url }}" alt="Cost versus deflection for feasible designs" style="width:90%;">
-  <br>
-  <em>Figure 7 – Material cost versus deflection for the feasible designs.</em>
-</p>
-
-Although some configurations provide a higher deflection, they operate closer to the minimum fatigue safety factor.
-
-The final design was therefore selected to provide a more balanced mechanical performance rather than simply maximizing the deflection.
-
-An additional margin above the minimum deflection requirement was retained to account for possible differences between the analytical model and the finite element simulation.
-
-### 6.3 – Final proposed design
+### 2.3 – Final Geometry
 
 The selected material is AISI 301 stainless steel, 3/4 hard.
 
-| Parameter | Final design |
-|---|---:|
-| Length | 20 in |
-| Bending height | 0.3402 in |
-| Cross-sectional width | 0.7300 in |
-| Applied force | 30 lbf |
-| Applied torque | 600 in-lbf |
+| Dimension | Inches | Millimeters |
+|---|---:|---:|
+| Length | 20 | 508 |
+| Bending height | 0.3402 | 8.64 |
+| Cross-sectional width | 0.7300 | 18.542 |
+
+A simplified three-dimensional model of the wrench beam was created directly in ANSYS. The model does not include the drive head or the indicator assembly.
 
 <p align="center">
-  <img src="{{ '/assets/images/material8.png' | relative_url }}" alt="Final design MATLAB results" style="width:65%;">
+  <img src="{{ '/assets/images/material16.png' | relative_url }}" alt="Beam length" style="width:90%;">
   <br>
-  <em>Figure 8 – Mechanical, economic and environmental evaluation of the final design.</em>
+  <em>Length of the improved design: 508 mm.</em>
 </p>
 
-Increasing the length and reducing the bending height allowed the sensitivity of the wrench to be significantly increased.
+<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:15px; margin:20px 0;">
+  <div style="flex:1; min-width:250px; text-align:center;">
+    <img src="{{ '/assets/images/material17.png' | relative_url }}" alt="Cross-sectional width" style="width:100%;">
+    <em>Cross-sectional width: 18.542 mm.</em>
+  </div>
+  <div style="flex:1; min-width:250px; text-align:center;">
+    <img src="{{ '/assets/images/material19.png' | relative_url }}" alt="Bending height" style="width:100%;">
+    <em>Bending height: 8.64 mm.</em>
+  </div>
+</div>
 
-At the same time, increasing the cross-sectional width helped maintain sufficient mechanical strength.
+Increasing the length and reducing the bending height increases the sensitivity, while increasing the cross-sectional width helps maintain sufficient mechanical strength.
 
-The higher fracture toughness of AISI 301 stainless steel also compensates for the increase in bending stress associated with the new geometry.
+### 2.4 – Material Properties
 
----
+The existing AISI 301 stainless steel, 1/2 hard material entry in ANSYS was edited to match the analytical yield strength of the selected material.
 
-## VII – Comparison of the Original and Improved Designs
+| Material property | Value |
+|---|---:|
+| Density | 7,920 kg/m³ |
+| Young's modulus | TO VERIFY |
+| Poisson's ratio | 0.276 |
+| Shear modulus | 77 GPa |
+| Bulk modulus | 146 GPa |
+| Yield strength | 855 MPa |
+| Ultimate tensile strength | 1,020 MPa |
+| Fracture toughness | TO COMPLETE |
+| Fatigue strength | TO COMPLETE |
 
-The final design was compared with the original M42 steel wrench to evaluate the improvements obtained through material selection and geometry optimization.
+<p align="center">
+  <img src="{{ '/assets/images/material21.png' | relative_url }}" alt="ANSYS material properties" style="width:90%;">
+  <br>
+  <em>Material properties assigned in ANSYS.</em>
+</p>
 
-| Parameter | Original design | Improved design |
+### 2.5 – FEM Analysis
+
+#### Loads and Boundary Conditions
+
+One end of the beam was fixed to reproduce the cantilever boundary conditions used in the analytical model.
+
+<p align="center">
+  <img src="{{ '/assets/images/material20.png' | relative_url }}" alt="Fixed support" style="width:90%;">
+  <br>
+  <em>Fixed support applied at one end of the beam.</em>
+</p>
+
+A remote distributed force of 133 N was applied at the opposite end, corresponding to an applied torque of approximately 598 in-lbf.
+
+<p align="center">
+  <img src="{{ '/assets/images/material18.png' | relative_url }}" alt="Applied force and displacement contour" style="width:100%;">
+  <br>
+  <em>Applied force and displacement distribution of the improved design.</em>
+</p>
+
+#### Maximum Normal Stress
+
+TO COMPLETE: Insert the maximum normal stress contour and corresponding numerical result.
+
+The maximum Von Mises stress currently obtained from ANSYS is 302 MPa, or 43.80 ksi. This is a different stress quantity from the maximum normal stress calculated analytically.
+
+#### Analytical and FEM Results
+
+| Parameter | Analytical | FEM |
 |---|---:|---:|
-| Material | M42 steel | AISI 301 stainless steel |
+| Applied torque (in-lbf) | 600 | 597.99 |
+| Maximum normal stress (ksi) | 42.62 | TO COMPLETE |
+| Maximum Von Mises stress (ksi) | — | 43.80 |
+| Load-point deflection (in) | 1.1933 | 1.0512 |
+| Sensitivity (in/in-lbf) | 0.001989 | 0.001758 |
+| Static safety factor | 2.91 | 2.83 |
+| Fracture safety factor | 4.19 | Not evaluated |
+| Fatigue safety factor | 1.82 | Not evaluated |
+
+<p align="center">
+  <img src="{{ '/assets/images/material15.png' | relative_url }}" alt="Analytical versus FEM deflection" style="width:75%;">
+  <br>
+  <em>Comparison of analytical and FEM displacement.</em>
+</p>
+
+The FEM displacement is approximately 11.9% lower than the analytical prediction. This difference may be associated with the elastic properties assigned in ANSYS, the numerical discretization or the representation of the applied load.
+
+Both methods predict a deflection greater than 1 in and a static safety factor greater than 2. The fracture and fatigue safety factors remain based on the analytical calculations.
+
+### 2.6 – Comparison with the Baseline Design
+
+| Parameter | Baseline | Improved |
+|---|---:|---:|
+| Material | M42 steel | AISI 301 |
 | Length (in) | 16 | 20 |
 | Bending height (in) | 0.45 | 0.3402 |
 | Cross-sectional width (in) | 0.50 | 0.73 |
 | Applied force (lbf) | 37.5 | 30 |
-| Maximum stress (ksi) | 35.56 | 42.62 |
+| Maximum normal stress (ksi) | 35.56 | 42.62 |
 | Deflection (in) | 0.4214 | 1.1933 |
 | Sensitivity (in/in-lbf) | 0.000702 | 0.001989 |
 | Static safety factor | 10.41 | 2.91 |
@@ -405,235 +320,81 @@ The final design was compared with the original M42 steel wrench to evaluate the
 | Weight (lb) | 1.044 | 1.420 |
 | Material cost ($) | 6.26 | 2.24 |
 
-### 7.1 – Mechanical performance
-
 <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:15px; margin:20px 0;">
   <div style="flex:1; min-width:250px; text-align:center;">
-    <img src="{{ '/assets/images/material11.png' | relative_url }}" alt="Baseline versus improved deflection" style="width:100%;">
-    <em>Figure 9 – Improvement in deflection.</em>
+    <img src="{{ '/assets/images/material11.png' | relative_url }}" alt="Deflection comparison" style="width:100%;">
+    <em>Deflection comparison.</em>
   </div>
   <div style="flex:1; min-width:250px; text-align:center;">
-    <img src="{{ '/assets/images/material12.png' | relative_url }}" alt="Baseline versus improved safety factors" style="width:100%;">
-    <em>Figure 10 – Comparison of safety factors.</em>
+    <img src="{{ '/assets/images/material12.png' | relative_url }}" alt="Safety factor comparison" style="width:100%;">
+    <em>Safety factor comparison.</em>
   </div>
 </div>
 
-The deflection and sensitivity of the wrench increased by approximately 183%, allowing the improved design to satisfy the minimum deflection requirement.
+The improved design increases the analytical sensitivity by approximately 183% and the fracture safety factor by approximately 268%. Although the static and fatigue safety factors decrease, both remain above their minimum requirements.
 
-The fracture safety factor increased from 1.14 to 4.19, corresponding to an improvement of approximately 268%.
-
-Although the static and fatigue safety factors decreased, both remain above their minimum requirements. The improved design therefore makes better use of the mechanical properties of the material.
-
-### 7.2 – Economic and environmental considerations
+### 2.7 – Economic and Environmental Considerations
 
 <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:15px; margin:20px 0;">
   <div style="flex:1; min-width:250px; text-align:center;">
-    <img src="{{ '/assets/images/material13.png' | relative_url }}" alt="Baseline versus improved weight" style="width:100%;">
-    <em>Figure 11 – Weight comparison.</em>
+    <img src="{{ '/assets/images/material13.png' | relative_url }}" alt="Weight comparison" style="width:100%;">
+    <em>Weight comparison.</em>
   </div>
   <div style="flex:1; min-width:250px; text-align:center;">
-    <img src="{{ '/assets/images/material14.png' | relative_url }}" alt="Baseline versus improved material cost" style="width:100%;">
-    <em>Figure 12 – Material cost comparison.</em>
+    <img src="{{ '/assets/images/material14.png' | relative_url }}" alt="Cost comparison" style="width:100%;">
+    <em>Material cost comparison.</em>
   </div>
 </div>
 
-The weight of the wrench increased by approximately 36%. This is mainly due to the increase in length and cross-sectional width.
+Despite a 36% increase in weight, the estimated material cost decreases by approximately 64%.
 
-However, despite the increase in weight, the material cost decreased by approximately 64% due to the lower price of AISI 301 stainless steel.
+| Material requirement | Improved design |
+|---|---|
+| Recyclability | Yes |
+| Fresh water corrosion resistance | Excellent |
+| Machining speed | 42 (database units) |
 
-The selected material is also recyclable and provides excellent fresh water corrosion resistance.
+The material cost only considers the raw material and does not include manufacturing or assembly costs.
 
-The material cost calculated here only considers the raw material and does not include machining, manufacturing or assembly costs.
+### 2.8 – Final Design Validation
 
----
-
-
-## VIII – Finite Element Analysis
-
-### 8.1 – Geometry and boundary conditions
-
-A three-dimensional model of the improved wrench was created in ANSYS to evaluate the validity of the analytical results.
-
-The dimensions of the model were converted from inches to millimeters.
-
-| Dimension | Inches | Millimeters |
-|---|---:|---:|
-| Length | 20 | 508 |
-| Bending height | 0.3402 | 8.64 |
-| Cross-sectional width | 0.73 | 18.542 |
-
-<p align="center">
-  <img src="{{ '/assets/images/material16.png' | relative_url }}" alt="Length of the finite element model" style="width:100%;">
-  <br>
-  <em>Length of the proposed wrench in ANSYS.</em>
-</p>
-
-<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:15px; margin:20px 0;">
-  <div style="flex:1; min-width:250px; text-align:center;">
-    <img src="{{ '/assets/images/material17.png' | relative_url }}" alt="Cross-sectional width" style="width:100%;">
-    <em>Cross-sectional width of 18.542 mm.</em>
-  </div>
-  <div style="flex:1; min-width:250px; text-align:center;">
-    <img src="{{ '/assets/images/material19.png' | relative_url }}" alt="Bending height" style="width:100%;">
-    <em>Bending height of 8.64 mm.</em>
-  </div>
-</div>
-
-One end of the beam was fixed to reproduce the cantilever boundary conditions used in the analytical model.
-
-<p align="center">
-  <img src="{{ '/assets/images/material20.png' | relative_url }}" alt="Fixed support boundary condition" style="width:100%;">
-  <br>
-  <em>Fixed support applied at one end of the wrench.</em>
-</p>
-
-A remote distributed force of 133 N was applied at the opposite end, corresponding approximately to the analytical force of 30 lbf.
-
-The resulting applied torque was 597.99 in-lbf, which is approximately 0.33% lower than the required torque of 600 in-lbf.
-
-<p align="center">
-  <img src="{{ '/assets/images/material18.png' | relative_url }}" alt="Applied force and displacement distribution" style="width:100%;">
-  <br>
-  <em>Remote distributed force applied at the free end of the wrench.</em>
-</p>
-
-### 8.2 – Material properties
-
-The selected material for the improved design is AISI 301 stainless steel, 3/4 hard.
-
-The existing AISI 301 stainless steel, 1/2 hard material entry in ANSYS was edited for the simulation. The assigned yield strength corresponds to the value used in the analytical calculations.
-
-<p align="center">
-  <img src="{{ '/assets/images/material21.png' | relative_url }}" alt="Edited stainless steel material properties in ANSYS" style="width:100%;">
-  <br>
-  <em>Material properties assigned to the finite element model.</em>
-</p>
-
-| Material property | ANSYS value |
-|---|---:|
-| Density | 7,920 kg/m³ |
-| Poisson's ratio | 0.276 |
-| Shear modulus | 77 GPa |
-| Bulk modulus | 146 GPa |
-| Tensile yield strength | 855 MPa |
-| Ultimate tensile strength | 1,020 MPa |
-
-The material entry is still labeled 1/2 hard in ANSYS. Although the assigned yield strength agrees with the analytical model, differences in the elastic properties may affect the predicted displacement.
-
-### 8.3 – Simulation results
-
-The finite element simulation shows the expected deformation of a cantilever beam, with the maximum displacement occurring at the free end.
-
-The main results obtained from the simulation were:
-
-| Parameter | FEM result |
-|---|---:|
-| Applied force | 133 N |
-| Maximum displacement | 26.7 mm |
-| Maximum displacement | 1.0512 in |
-| Maximum Von Mises stress | 302 MPa |
-| Maximum Von Mises stress | 43.80 ksi |
-| Static safety factor | 2.83 |
-
-The simulation confirms that the proposed design satisfies both the minimum deflection and static safety requirements.
-
-### 8.4 – Analytical versus numerical results
-
-The results obtained in ANSYS were compared with the analytical results calculated in MATLAB.
-
-| Parameter | Analytical | FEM | Difference |
-|---|---:|---:|---:|
-| Applied torque (in-lbf) | 600 | 597.99 | -0.33% |
-| Maximum deflection (in) | 1.1933 | 1.0512 | -11.9% |
-| Sensitivity (in/in-lbf) | 0.001989 | 0.001758 | -11.6% |
-| Static safety factor | 2.91 | 2.83 | -2.7% |
-
-<p align="center">
-  <img src="{{ '/assets/images/material15.png' | relative_url }}" alt="Analytical versus FEM displacement" style="width:80%;">
-  <br>
-  <em>Comparison of analytical and finite element deflection.</em>
-</p>
-
-The displacement obtained from the finite element simulation is approximately 11.9% lower than the analytical prediction.
-
-This difference may be associated with the material properties assigned in ANSYS, the simplifications introduced in the analytical beam model, the numerical discretization and the representation of the applied load.
-
-The small difference in applied torque is not sufficient to explain the entire displacement difference.
-
-The analytical maximum normal stress was 42.62 ksi, while the maximum Von Mises stress obtained from ANSYS was 43.80 ksi. Although these values are relatively close, they represent different stress quantities.
-
-Most importantly, both methods predict a displacement greater than 1 in and a static safety factor greater than 2.
-
-The additional deflection margin introduced during the MATLAB optimization was therefore useful, as it allowed the final design to satisfy the minimum deflection requirement even with the lower displacement predicted by ANSYS.
-
-The fracture and fatigue safety factors remain based on the analytical calculations and were not independently validated through finite element analysis.
-
----
-
-
-## IX – Final Design Validation
-
-The final analytical results were compared with the initial design requirements.
-
-| Requirement | Minimum | Final result | Status |
+| Mechanical requirement | Minimum | Analytical result | Status |
 |---|---:|---:|---|
 | Deflection (in) | 1 | 1.1933 | PASS |
 | Static safety factor | 2 | 2.91 | PASS |
 | Fracture safety factor | 2 | 4.19 | PASS |
 | Fatigue safety factor | 1.5 | 1.82 | PASS |
 
-<p align="center">
-  <img src="{{ '/assets/images/material10.png' | relative_url }}" alt="Final mechanical and material requirements" style="width:85%;">
-  <br>
-  <em>Figure 18 – Final mechanical and material requirement validation in MATLAB.</em>
-</p>
+The improved design satisfies all mechanical requirements evaluated analytically. The FEM analysis also predicts sufficient displacement and static resistance for the simplified beam geometry.
 
-The proposed design satisfies all the mechanical requirements evaluated in MATLAB.
-
-The finite element analysis additionally confirms the static safety and deflection requirements. Fracture and fatigue safety factors remain based on the analytical calculations and material database properties.
-
-The final material also provides recyclability and excellent fresh water corrosion resistance.
+Further analysis of the complete wrench geometry and physical testing would be necessary before manufacturing the product.
 
 ---
 
-## X – Limitations and Further Improvements
+## III – Reflection
 
-The analytical model assumes a uniform rectangular cross-section, linear elastic material behavior and ideal cantilever boundary conditions.
+### 3.1 – Additional Design Considerations
 
-The actual geometry of a torque wrench may include additional features such as a handle, a connection to the wrench head and local changes in cross-section. These features could introduce stress concentrations that are not considered in the current model.
+Before manufacturing and selling the wrench, I would consider the ergonomics of the handle, the readability of the indicator and the accuracy of the torque measurement. I would also consider manufacturing waste, production costs, durability and the safety of the user in case of overloading.
 
-The finite element simulation was performed on the simplified beam geometry. A more detailed analysis could include the complete wrench assembly, a mesh convergence study and an explicit representation of the assumed crack.
+### 3.2 – Additional Knowledge and Skills
 
-Additionally, the fatigue analysis relies on material database properties rather than experimental fatigue testing of the final component.
+I would need to better understand the manufacturing processes associated with stainless steel, the required tolerances and the calibration of a torque wrench. I would also need to develop a more detailed design of the connection between the beam and the drive, and experimentally validate its mechanical performance.
 
-Although the final design is heavier than the original design, further geometry optimization could potentially reduce the weight without compromising the required deflection and safety factors.
+### 3.3 – Acquiring Additional Knowledge
 
-Physical testing would also be necessary to confirm the accuracy of the torque measurement and the mechanical performance of the manufactured wrench.
+Beyond Google and AI, I would consult engineering standards and technical handbooks, and discuss the design with experienced engineers and machinists. Building and testing a prototype would also allow me to better understand the limitations of my design.
 
----
+### 3.4 – Lifelong Learning
 
-## XI – Conclusion and Personal Reflection
-
-This project allowed me to combine different concepts introduced throughout the Mechanics of Materials course, including beam bending, fracture mechanics, fatigue and material selection.
-
-The original M42 steel wrench had a high static safety factor but did not provide sufficient deformation or fracture resistance.
-
-By combining material selection in Ansys Granta EduPack with numerical optimization in MATLAB, I was able to identify a more suitable material and geometry.
-
-The final design, made of AISI 301 stainless steel, 3/4 hard, increased the sensitivity of the wrench by approximately 183% while reducing its estimated material cost by approximately 64%.
-
-The finite element simulation confirmed that the proposed design satisfies the minimum deflection and static safety requirements.
-
-One of the main things I learned from this project is that selecting the strongest material does not necessarily lead to the best mechanical design. The performance of a component depends on the interaction between its material properties, geometry, loading conditions and intended function.
-
-This project also allowed me to develop a more systematic approach to mechanical design, starting from analytical equations, exploring different configurations numerically and finally validating the proposed solution through simulation.
+This project showed me that understanding the theory is only one part of designing a mechanical component. Engineers constantly encounter new materials, technologies and manufacturing methods. Throughout my career, I would like to continue learning through new projects, discussions with other engineers and practical experimentation.
 
 ---
 
-## XII – References
+## References
 
 - MAE 3270 – Mechanics of Materials, Cornell University, Fall 2026. Final Design Project.
-- MAE 3270 course lecture notes: beam bending, fracture mechanics and fatigue.
+- MAE 3270 course notes: beam bending, fracture mechanics and fatigue.
 - Ansys Granta EduPack 2026 R1, Level 3 MaterialUniverse database.
 - MATLAB, MathWorks.
 - ANSYS finite element simulation software.
@@ -642,9 +403,51 @@ This project also allowed me to develop a more systematic approach to mechanical
 
 ## Appendix – Additional Numerical Results
 
+<details>
+<summary><strong>MATLAB optimization results</strong></summary>
+
 <p align="center">
-  <img src="{{ '/assets/images/material9.png' | relative_url }}" alt="Complete comparison of baseline, improved and FEM results" style="width:100%;">
-  <br>
-  <em>Complete numerical comparison of the original design, improved design and finite element simulation.</em>
+  <img src="{{ '/assets/images/material6.png' | relative_url }}" alt="Optimization results" style="width:100%;">
 </p>
 
+</details>
+
+<details>
+<summary><strong>Final design calculations</strong></summary>
+
+<p align="center">
+  <img src="{{ '/assets/images/material8.png' | relative_url }}" alt="Final design calculations" style="width:75%;">
+</p>
+
+</details>
+
+<details>
+<summary><strong>Complete numerical comparison</strong></summary>
+
+<p align="center">
+  <img src="{{ '/assets/images/material9.png' | relative_url }}" alt="Complete numerical comparison" style="width:100%;">
+</p>
+
+</details>
+
+<details>
+<summary><strong>Candidate material weight and cost</strong></summary>
+
+<p align="center">
+  <img src="{{ '/assets/images/material4.png' | relative_url }}" alt="Candidate material weight" style="width:75%;">
+</p>
+
+<p align="center">
+  <img src="{{ '/assets/images/material5.png' | relative_url }}" alt="Candidate material cost" style="width:75%;">
+</p>
+
+</details>
+
+<details>
+<summary><strong>Final requirement validation</strong></summary>
+
+<p align="center">
+  <img src="{{ '/assets/images/material10.png' | relative_url }}" alt="Final requirement validation" style="width:85%;">
+</p>
+
+</details>
