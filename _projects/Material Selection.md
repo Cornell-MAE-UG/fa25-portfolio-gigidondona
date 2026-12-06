@@ -1,4 +1,3 @@
-
 ---
 layout: project
 title: Material Selection and Wrench Optimization
