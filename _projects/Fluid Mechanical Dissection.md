@@ -8,7 +8,7 @@ technologies:
   - Fluid Mechanics
   - Mechanical Dissection
   - Engineering Analysis
-image: /assets/images/fluidmechanics.png
+image: /assets/images/kirby.png
 imagealt: Fluid mechanics dissection project
 math: true
 ---
