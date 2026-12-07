@@ -15,7 +15,7 @@ I changed the x(t) equation so that it is made of Kd and Kp, to make sure that t
 After this, we can rewrite the governing equation and the transfer function. The point was to compare the system (boat) angle to the original simulation as we add the proportional term and the derivative term, and then both together. We then observed that the boat stabilizes really well once both terms are implemented into the equation. We also looked into different values and came up with an example design. 
 
 
-## 2. Group work conclusion 
+## 2. Final Project conclusion 
 
 This exercise allowed us to better understand this system and its reaction to external output. Of course, this analysis is simplified, and we would have to take into consideration other forces and directions to have a complete overview. Also, for the mass correction, we are missing the reactivity and the reality of a motor-driven system. 
 However, our study is a good approximation, and the results still show how active feedback control can significantly improve sailboat stability and reduce rolling under periodic wave disturbances.
