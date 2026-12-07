@@ -47,7 +47,7 @@ Once the object was dissected and we chose the flying wheel, we started the diss
   <div class="ratio ratio-16x9">
     <iframe
       src="https://www.youtube.com/embed/Db6in03HM60"
-      title="Fluid Mechanical Dissection"
+      title="Fluid Mechanical teardown"
       allowfullscreen>
     </iframe>
   </div>
