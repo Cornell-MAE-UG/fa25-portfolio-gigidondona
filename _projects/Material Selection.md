@@ -2,7 +2,7 @@
 layout: project
 title: Material Selection and Wrench Optimization
 description: Torque wrench optimization through material selection, analytical mechanics and finite element analysis.
-image: /assets/images/21
+image: /assets/images/material24.png
 ---
 
 <style>
