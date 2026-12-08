@@ -2,7 +2,7 @@
 layout: project
 title: Material Selection and Wrench Optimization
 description: Torque wrench optimization through material selection, analytical mechanics and finite element analysis.
-image: /assets/images/material24.png
+image: /assets/images/21.png
 ---
 
 <style>
@@ -77,7 +77,7 @@ The objective of this project was to improve a non-ratcheting, 3/8-inch drive to
 The original M42 steel wrench was evaluated analytically and numerically before developing an improved design using 15-5PH H900 stainless steel.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/images/21">
+  <img src="{{ site.baseurl }}/assets/images/21.png">
   <figcaption>Finite element analysis of the final design.</figcaption>
 </figure>
 
@@ -143,17 +143,17 @@ The fracture geometry correction factor Y accounts for the ratio between crack d
 <summary>Baseline geometry measurements</summary>
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/images/22">
+  <img src="{{ site.baseurl }}/assets/images/22.png">
   <figcaption>Baseline length.</figcaption>
 </figure>
 
 <div class="pair">
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/23">
+    <img src="{{ site.baseurl }}/assets/images/23.png">
     <figcaption>Cross-sectional width.</figcaption>
   </figure>
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/24">
+    <img src="{{ site.baseurl }}/assets/images/24.png">
     <figcaption>Bending dimension.</figcaption>
   </figure>
 </div>
@@ -181,7 +181,7 @@ F = 600/16 = <strong>37.5 lbf</strong>
 </p>
 
 <figure style="max-width:80%">
-  <img src="{{ site.baseurl }}/assets/images/MATLAB1">
+  <img src="{{ site.baseurl }}/assets/images/MATLAB1.png">
   <figcaption>Baseline analytical results.</figcaption>
 </figure>
 
@@ -200,11 +200,11 @@ The original CAD model was constrained at the drive and subjected to a transvers
 
 <div class="pair">
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/28">
+    <img src="{{ site.baseurl }}/assets/images/28.png">
     <figcaption>Maximum tensile principal stress: 477 MPa.</figcaption>
   </figure>
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/26">
+    <img src="{{ site.baseurl }}/assets/images/26.png">
     <figcaption>Maximum displacement: 11 mm.</figcaption>
   </figure>
 </div>
@@ -214,11 +214,11 @@ The original CAD model was constrained at the drive and subjected to a transvers
 
 <div class="pair">
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/25">
+    <img src="{{ site.baseurl }}/assets/images/25.png">
     <figcaption>Von Mises stress: 640 MPa.</figcaption>
   </figure>
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/27">
+    <img src="{{ site.baseurl }}/assets/images/27.png">
     <figcaption>Simulation summary.</figcaption>
   </figure>
 </div>
@@ -259,17 +259,17 @@ The improved design increases the handle length and reduces the bending dimensio
 | Applied force | 37.5 lbf | 30 lbf |
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/images/10">
+  <img src="{{ site.baseurl }}/assets/images/10.png">
   <figcaption>Final CAD geometry — length of 508 mm.</figcaption>
 </figure>
 
 <div class="pair">
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/11">
+    <img src="{{ site.baseurl }}/assets/images/11.png">
     <figcaption>Width: 18.542 mm.</figcaption>
   </figure>
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/12">
+    <img src="{{ site.baseurl }}/assets/images/12.png">
     <figcaption>Bending dimension: 8.641 mm.</figcaption>
   </figure>
 </div>
@@ -279,19 +279,19 @@ The improved design increases the handle length and reduces the bending dimensio
 
 <div class="pair">
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/13">
+    <img src="{{ site.baseurl }}/assets/images/13.png">
     <figcaption>Drive geometry.</figcaption>
   </figure>
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/14">
+    <img src="{{ site.baseurl }}/assets/images/14.png">
     <figcaption>Drive dimension.</figcaption>
   </figure>
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/15">
+    <img src="{{ site.baseurl }}/assets/images/15.png">
     <figcaption>Additional geometric measurement.</figcaption>
   </figure>
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/16">
+    <img src="{{ site.baseurl }}/assets/images/16.png">
     <figcaption>Detailed geometry.</figcaption>
   </figure>
 </div>
@@ -331,17 +331,17 @@ Three material indices guided the selection:
 Six materials were evaluated using the original geometry to isolate the influence of material selection.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/images/MATLAB2">
+  <img src="{{ site.baseurl }}/assets/images/MATLAB2.png">
   <figcaption>Candidate material comparison.</figcaption>
 </figure>
 
 <div class="pair">
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/MATLAB3">
+    <img src="{{ site.baseurl }}/assets/images/MATLAB3.png">
     <figcaption>Candidate safety factors.</figcaption>
   </figure>
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/MATLAB4">
+    <img src="{{ site.baseurl }}/assets/images/MATLAB4.png">
     <figcaption>Candidate deflections.</figcaption>
   </figure>
 </div>
@@ -353,11 +353,11 @@ The stainless steel candidates provide significantly better fracture resistance 
 
 <div class="pair">
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/MATLAB5">
+    <img src="{{ site.baseurl }}/assets/images/MATLAB5.png">
     <figcaption>Material weight comparison.</figcaption>
   </figure>
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/MATLAB6">
+    <img src="{{ site.baseurl }}/assets/images/MATLAB6.png">
     <figcaption>Material cost comparison.</figcaption>
   </figure>
 </div>
@@ -369,7 +369,7 @@ The stainless steel candidates provide significantly better fracture resistance 
 A parametric study evaluated different materials and geometric combinations.
 
 | Parameter | Range | Increment |
-|---|---|---:|
+|---|---:|---:|
 | Length L | 16–20 in | 0.5 in |
 | Bending dimension h | 0.25–0.60 in | 0.01 in |
 | Width b | 0.40–0.80 in | 0.01 in |
@@ -383,17 +383,17 @@ The MATLAB program was divided into three components:
 - **main.mlx:** parametric study, filtering and visualization.
 
 <figure style="max-width:80%">
-  <img src="{{ site.baseurl }}/assets/images/MATLAB7">
+  <img src="{{ site.baseurl }}/assets/images/MATLAB7.png">
   <figcaption>Number of feasible designs.</figcaption>
 </figure>
 
 <div class="pair">
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/MATLAB8">
+    <img src="{{ site.baseurl }}/assets/images/MATLAB8.png">
     <figcaption>Feasible designs by material.</figcaption>
   </figure>
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/MATLAB9">
+    <img src="{{ site.baseurl }}/assets/images/MATLAB9.png">
     <figcaption>Cost versus deflection. The black star represents the selected design.</figcaption>
   </figure>
 </div>
@@ -425,7 +425,7 @@ The fatigue strength was obtained from the Granta fatigue model at 100,000 cycle
 **Final analytical results**
 
 <figure style="max-width:70%">
-  <img src="{{ site.baseurl }}/assets/images/MATLAB10">
+  <img src="{{ site.baseurl }}/assets/images/MATLAB10.png">
   <figcaption>Final H900 analytical results.</figcaption>
 </figure>
 
@@ -446,11 +446,11 @@ The drive was constrained using a fixed support, and a transverse force of 30 lb
 
 <div class="pair">
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/7">
+    <img src="{{ site.baseurl }}/assets/images/7.png">
     <figcaption>Boundary conditions.</figcaption>
   </figure>
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/8">
+    <img src="{{ site.baseurl }}/assets/images/8.png">
     <figcaption>Applied loading.</figcaption>
   </figure>
 </div>
@@ -460,17 +460,17 @@ The drive was constrained using a fixed support, and a transverse force of 30 lb
 
 <div class="pair">
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/2">
+    <img src="{{ site.baseurl }}/assets/images/2.png">
     <figcaption>Material definition.</figcaption>
   </figure>
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/4">
+    <img src="{{ site.baseurl }}/assets/images/4.png">
     <figcaption>Additional material properties.</figcaption>
   </figure>
 </div>
 
 <figure style="max-width:70%">
-  <img src="{{ site.baseurl }}/assets/images/3">
+  <img src="{{ site.baseurl }}/assets/images/3.png">
   <figcaption>Elastic modulus.</figcaption>
 </figure>
 
@@ -479,7 +479,7 @@ The drive was constrained using a fixed support, and a transverse force of 30 lb
 **4. FEM maximum normal stress**
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/images/19">
+  <img src="{{ site.baseurl }}/assets/images/19.png">
   <figcaption>Maximum tensile principal stress: 501 MPa (72.664 ksi).</figcaption>
 </figure>
 
@@ -489,17 +489,17 @@ The maximum tensile principal stress is 70.53% higher than the analytical nomina
 
 <div class="pair">
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/20">
+    <img src="{{ site.baseurl }}/assets/images/20.png">
     <figcaption>Von Mises stress: 598 MPa.</figcaption>
   </figure>
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/21">
+    <img src="{{ site.baseurl }}/assets/images/21.png">
     <figcaption>Maximum displacement: 29.5 mm.</figcaption>
   </figure>
 </div>
 
 <figure style="max-width:85%">
-  <img src="{{ site.baseurl }}/assets/images/9">
+  <img src="{{ site.baseurl }}/assets/images/9.png">
   <figcaption>Simulation static safety factor: 2.13.</figcaption>
 </figure>
 
@@ -514,11 +514,11 @@ The displacement results differ by only 1.88%, confirming good agreement in glob
 
 <div class="pair">
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/MATLAB17">
+    <img src="{{ site.baseurl }}/assets/images/MATLAB17.png">
     <figcaption>Analytical versus FEM displacement.</figcaption>
   </figure>
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/MATLAB18">
+    <img src="{{ site.baseurl }}/assets/images/MATLAB18.png">
     <figcaption>Analytical versus FEM stress.</figcaption>
   </figure>
 </div>
@@ -539,25 +539,25 @@ Fracture and fatigue requirements were verified analytically but would require f
 <summary>Additional FEM results and requirement assessment</summary>
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/images/MATLAB12">
+  <img src="{{ site.baseurl }}/assets/images/MATLAB12.png">
   <figcaption>FEM and material requirement assessment.</figcaption>
 </figure>
 
 <div class="pair">
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/1">
+    <img src="{{ site.baseurl }}/assets/images/1.png">
     <figcaption>Simulation summary.</figcaption>
   </figure>
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/5">
+    <img src="{{ site.baseurl }}/assets/images/5.png">
     <figcaption>Additional stress distribution.</figcaption>
   </figure>
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/6">
+    <img src="{{ site.baseurl }}/assets/images/6.png">
     <figcaption>Additional displacement results.</figcaption>
   </figure>
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/18">
+    <img src="{{ site.baseurl }}/assets/images/18.png">
     <figcaption>Additional principal stress results.</figcaption>
   </figure>
 </div>
@@ -569,7 +569,7 @@ Fracture and fatigue requirements were verified analytically but would require f
 The final CAD model has a mass of 688.31 g, corresponding to 1.517 lb.
 
 <figure style="max-width:75%">
-  <img src="{{ site.baseurl }}/assets/images/17">
+  <img src="{{ site.baseurl }}/assets/images/17.png">
   <figcaption>Final CAD mass and volume.</figcaption>
 </figure>
 
@@ -594,11 +594,11 @@ The estimate excludes machining, heat treatment, labor and assembly.
 
 <div class="pair">
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/MATLAB15">
+    <img src="{{ site.baseurl }}/assets/images/MATLAB15.png">
     <figcaption>Analytical weight comparison.</figcaption>
   </figure>
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/MATLAB16">
+    <img src="{{ site.baseurl }}/assets/images/MATLAB16.png">
     <figcaption>Analytical material cost comparison.</figcaption>
   </figure>
 </div>
@@ -618,11 +618,11 @@ The estimate excludes machining, heat treatment, labor and assembly.
 
 <div class="pair">
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/MATLAB13">
+    <img src="{{ site.baseurl }}/assets/images/MATLAB13.png">
     <figcaption>Improvement in deflection.</figcaption>
   </figure>
   <figure>
-    <img src="{{ site.baseurl }}/assets/images/MATLAB14">
+    <img src="{{ site.baseurl }}/assets/images/MATLAB14.png">
     <figcaption>Comparison of safety factors.</figcaption>
   </figure>
 </div>
@@ -633,7 +633,7 @@ The improved design increases torque sensitivity by 170.5% and significantly imp
 <summary>Complete numerical comparison</summary>
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/images/MATLAB11">
+  <img src="{{ site.baseurl }}/assets/images/MATLAB11.png">
   <figcaption>Complete baseline and improved design comparison.</figcaption>
 </figure>
 
