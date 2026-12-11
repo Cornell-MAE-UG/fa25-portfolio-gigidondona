@@ -72,9 +72,9 @@ MATLAB · Granta EduPack · CAD · Finite Element Analysis
 
 ## Project overview
 
-The objective of this project was to improve a non-ratcheting, 3/8-inch drive torque wrench rated for 600 in-lbf. Since the deformation of the handle indicates the applied torque, the design must provide sufficient flexibility while preventing yielding, fracture and fatigue failure.
+The objective of this project was to improve a non-ratcheting, 3/8-inch drive torque wrench rated for 600 in-lbf. Since the deformation of the handle indicates the applied torque, the design must provide sufficient flexibility while preventing yielding, fracture, and fatigue failure.
 
-The original M42 steel wrench was evaluated analytically and numerically before developing an improved design using 15-5PH H900 stainless steel.
+The original M42 steel wrench was evaluated analytically and numerically; then we developed an improved design using 15-5PH H900 stainless steel.
 
 <figure>
   <img src="{{ site.baseurl }}/assets/images/21.png">
@@ -94,7 +94,7 @@ The original M42 steel wrench was evaluated analytically and numerically before 
 | Stress ratio | −1 |
 | Assumed crack depth | 0.04 in |
 
-Additional objectives included minimizing weight and cost while selecting a recyclable, machinable and corrosion-resistant material.
+Additional objectives also included minimizing weight and cost while selecting a recyclable, machinable, and corrosion-resistant material.
 
 ---
 
@@ -104,9 +104,9 @@ Additional objectives included minimizing weight and cost while selecting a recy
 
 **Analytical model**
 
-The wrench was modeled as a rectangular cantilever beam subjected to a transverse force. The model assumes linear elastic behavior, a uniform cross-section and an ideal fixed support.
+The wrench was modeled as a rectangular cantilever beam subjected to a transverse force. The model assumes linear elastic behavior, a uniform cross-section, and an ideal fixed support.
 
-The following equations were implemented in MATLAB.
+We then implemented the following equations in our MATLAB model.
 
 | Parameter | Governing equation |
 |---|---|
@@ -196,7 +196,7 @@ The original design fails the deflection and fracture requirements despite its h
 
 **Finite element analysis**
 
-The original CAD model was constrained at the drive and subjected to a transverse force of 37.5 lbf.
+The original CAD model was constrained at the drive and subjected to a transverse force of 37.5 lbf. So it is the same torque as provided before.
 
 <div class="pair">
   <figure>
@@ -300,9 +300,9 @@ The improved design increases the handle length and reduces the bending dimensio
 
 **2. Material selection and mechanical properties**
 
-Granta EduPack was used to screen materials according to their mechanical performance, density and stiffness.
+Granta EduPack was used to screen materials according to their mechanical performance, density, and stiffness.
 
-Three material indices guided the selection:
+Three material indices guided my selection:
 
 | Material index | Objective |
 |---|---|
@@ -645,34 +645,34 @@ The improved design increases torque sensitivity by 170.5% and significantly imp
 
 **1. What other environmental, economic, safety or aesthetic factors would you consider before manufacturing and selling the wrench?**
 
-I would consider manufacturing costs, machining waste, energy consumption and heat treatment. I would also investigate accidental overloading, torque accuracy, long-term durability, handle ergonomics and surface finish.
+I would consider manufacturing costs, machining waste, energy consumption, and heat treatment. I would also investigate accidental overloading, torque accuracy, long-term durability, handle ergonomics, and surface finish.
 
 **2. What additional information, knowledge and skills would you need?**
 
-I would need a better understanding of machining tolerances, manufacturing processes and heat treatment. I would also investigate torque calibration, industry standards and experimental fatigue testing. Further FEM analysis would be necessary to evaluate local stresses and mesh convergence.
+I would need a better understanding of machining tolerances, manufacturing processes, and heat treatment. I would also investigate torque calibration, industry standards and experimental fatigue testing. Further FEM analysis would be necessary to evaluate local stresses and mesh convergence.
 
 **3. Beyond Google searching and AI queries, how would you acquire this knowledge?**
 
-I would consult engineering handbooks, material supplier datasheets, technical publications and industry standards. I would also collaborate with experienced engineers and machinists, and manufacture prototypes to compare experimental results with analytical predictions.
+I would consult engineering handbooks, material supplier datasheets, technical publications, and industry standards. I would also collaborate with experienced engineers and machinists, and manufacture prototypes to compare experimental results with analytical predictions.
 
 **4. Why is lifelong learning essential for engineers, and how would you approach it throughout your career?**
 
-This project demonstrated that engineering requires more than applying equations. It also requires understanding materials, manufacturing and the limitations of numerical models. I would continue developing my skills through practical projects, technical literature, experimentation and collaboration with experienced engineers.
+This project demonstrated that engineering requires more than applying equations. It also requires understanding materials, manufacturing and the limitations of numerical models. I would continue developing my skills through practical projects, technical literature, experimentation, and collaboration with experienced engineers.
 
 ---
 
 ## Conclusion
 
-The combination of analytical mechanics, material screening, MATLAB optimization and FEM led to an improved 15-5PH H900 torque wrench.
+The combination of analytical mechanics, material screening, MATLAB optimization, and FEM led to an improved 15-5PH H900 torque wrench.
 
 The final design achieves approximately 2.7 times the original analytical sensitivity while reducing estimated material cost. All analytical mechanical requirements are satisfied, although the conservative FEM static safety factor requires further investigation.
 
-This project demonstrates the importance of combining analytical calculations with detailed numerical simulations when making engineering design decisions.
+This project showed me the importance of combining analytical calculations with detailed numerical simulations when making engineering design decisions.
 
 ### References
 
 - Cornell University, MAE 3270, Fall 2026. Torque Wrench Design Project.
-- MAE 3270 lecture notes on bending, fracture mechanics and fatigue.
+- MAE 3270 lecture notes and Homework on bending, fracture mechanics, and fatigue.
 - Ansys Granta EduPack, MaterialUniverse database.
 - Granta 15-5PH H900 material record and fatigue strength model.
 - MATLAB analytical calculations and parametric optimization.
